@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JDM Fishing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0c0f0e;
+    --white: #f2ede4;
+    --red: #c0221a;
+    --warm: #1e2420;
+    --dim: #8aaa98;
+    --gold: #c09828;
+    --border: #2e3e36;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: ‘Shippori Mincho’, serif;
+font-weight: 400;
+line-height: 1.8;
+overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+padding: 20px 40px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: linear-gradient(to bottom, rgba(12,15,14,0.95), transparent);
+}
+
+.nav-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 24px;
+letter-spacing: 4px;
+color: var(–white);
+}
+
+.nav-logo span { color: var(–red); }
+
+.nav-links {
+display: flex;
+gap: 32px;
+list-style: none;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 11px;
+letter-spacing: 2px;
+}
+
+.nav-links a {
+color: var(–dim);
+text-decoration: none;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(–white); }
+
+/* HERO */
+.hero {
+height: 100vh;
+min-height: 640px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+padding: 0 80px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse at 70% 50%, rgba(192,34,26,0.08) 0%, transparent 60%),
+linear-gradient(to bottom, transparent 60%, var(–black) 100%);
+}
+
+.hero-lines {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+background-size: 60px 60px;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 700px;
+}
+
+.hero-tag {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 11px;
+letter-spacing: 4px;
+color: var(–red);
+text-transform: uppercase;
+margin-bottom: 24px;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(64px, 10vw, 120px);
+letter-spacing: 4px;
+line-height: 0.9;
+color: var(–white);
+margin-bottom: 32px;
+opacity: 0;
+animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-title .outline {
+-webkit-text-stroke: 1.5px var(–white);
+color: transparent;
+}
+
+.hero-desc {
+font-size: 20px;
+color: rgba(242,237,228,0.8);
+line-height: 1.7;
+max-width: 520px;
+margin-bottom: 40px;
+opacity: 0;
+animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-scroll {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–dim);
+text-transform: uppercase;
+display: flex;
+align-items: center;
+gap: 12px;
+opacity: 0;
+animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-scroll::after {
+content: ‘’;
+width: 40px;
+height: 1px;
+background: var(–dim);
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTIONS */
+section {
+padding: 100px 80px;
+border-top: 1px solid var(–border);
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.s-label {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 4px;
+color: var(–dim);
+text-transform: uppercase;
+margin-bottom: 48px;
+}
+
+h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(40px, 6vw, 72px);
+letter-spacing: 3px;
+line-height: 1;
+margin-bottom: 40px;
+color: var(–white);
+}
+
+h2 .r { color: var(–red); }
+h2 .g { color: var(–gold); }
+
+.story {
+font-size: 19px;
+line-height: 1.85;
+color: rgba(242,237,228,0.85);
+max-width: 640px;
+margin-bottom: 24px;
+}
+
+.story strong {
+color: var(–white);
+font-weight: 600;
+}
+
+/* TWO WORLDS */
+.worlds {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+margin: 56px 0;
+}
+
+.world {
+padding: 48px 40px;
+position: relative;
+overflow: hidden;
+}
+
+.world.marina {
+background: var(–warm);
+}
+
+.world.koenji {
+background: #191e1b;
+}
+
+.world-label {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–dim);
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+.world-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 36px;
+letter-spacing: 3px;
+color: var(–white);
+margin-bottom: 20px;
+line-height: 1;
+}
+
+.world.koenji .world-title { color: var(–gold); }
+
+.world-body {
+font-size: 16px;
+color: #9abaa8;
+line-height: 1.8;
+}
+
+.world-accent {
+position: absolute;
+bottom: 20px;
+right: 24px;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 80px;
+color: rgba(255,255,255,0.03);
+letter-spacing: -2px;
+line-height: 1;
+}
+
+/* PULL QUOTE */
+.pq {
+border-left: 3px solid var(–red);
+padding: 28px 40px;
+margin: 56px 0;
+background: var(–warm);
+}
+
+.pq-text {
+font-size: 22px;
+color: var(–white);
+line-height: 1.65;
+}
+
+.pq-text em {
+color: var(–gold);
+font-style: normal;
+}
+
+/* TERROIR */
+.terroir-intro {
+font-size: 19px;
+color: rgba(242,237,228,0.85);
+max-width: 600px;
+margin-bottom: 56px;
+line-height: 1.85;
+}
+
+.terroir-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+margin-bottom: 48px;
+}
+
+.terroir-card {
+background: var(–warm);
+padding: 32px;
+transition: background 0.2s;
+cursor: default;
+}
+
+.terroir-card:hover {
+background: #263028;
+}
+
+.terroir-jp {
+font-size: 13px;
+color: var(–dim);
+margin-bottom: 8px;
+letter-spacing: 1px;
+}
+
+.terroir-en {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+letter-spacing: 2px;
+color: var(–white);
+margin-bottom: 12px;
+line-height: 1;
+}
+
+.terroir-body {
+font-size: 14px;
+color: #8aaa98;
+line-height: 1.75;
+}
+
+.terroir-finale {
+background: linear-gradient(135deg, #1a1200, #0c0f0e);
+border: 1px solid var(–gold);
+padding: 40px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.terroir-finale .terroir-en { color: var(–gold); font-size: 28px; }
+.terroir-finale .terroir-body { color: #b09040; }
+
+/* ROADMAP */
+.rm {
+margin: 56px 0;
+position: relative;
+}
+
+.rm::before {
+content: ‘’;
+position: absolute;
+left: 0;
+top: 0; bottom: 0;
+width: 1px;
+background: var(–border);
+}
+
+.rm-item {
+padding: 24px 0 24px 40px;
+border-bottom: 1px solid var(–border);
+position: relative;
+}
+
+.rm-item::before {
+content: ‘’;
+position: absolute;
+left: -4px;
+top: 32px;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(–border);
+border: 1px solid var(–dim);
+}
+
+.rm-item.active::before {
+background: var(–red);
+border-color: var(–red);
+box-shadow: 0 0 8px var(–red);
+}
+
+.rm-item.finale::before {
+background: var(–gold);
+border-color: var(–gold);
+box-shadow: 0 0 8px var(–gold);
+}
+
+.rm-phase {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–dim);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.rm-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+letter-spacing: 2px;
+color: var(–white);
+margin-bottom: 6px;
+}
+
+.rm-item.active .rm-title { color: var(–red); }
+.rm-item.finale .rm-title { color: var(–gold); }
+
+.rm-desc {
+font-size: 14px;
+color: #8aaa98;
+line-height: 1.7;
+}
+
+/* EPISODE FORMAT */
+.format-list {
+margin: 48px 0;
+display: flex;
+flex-direction: column;
+gap: 1px;
+}
+
+.format-row {
+display: grid;
+grid-template-columns: 48px 140px 1fr;
+gap: 0;
+background: var(–warm);
+padding: 18px 24px;
+align-items: start;
+transition: background 0.15s;
+}
+
+.format-row:hover { background: #263028; }
+
+.format-num {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+color: var(–dim);
+letter-spacing: 2px;
+padding-top: 2px;
+}
+
+.format-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 17px;
+letter-spacing: 2px;
+color: var(–white);
+}
+
+.format-desc {
+font-size: 13px;
+color: #8aaa98;
+line-height: 1.65;
+}
+
+/* NUMBERS */
+.stats {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+margin: 56px 0;
+}
+
+.stat {
+background: var(–warm);
+padding: 36px 32px;
+}
+
+.stat-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 64px;
+color: var(–red);
+line-height: 1;
+letter-spacing: 2px;
+}
+
+.stat-unit {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–dim);
+text-transform: uppercase;
+margin: 8px 0;
+}
+
+.stat-desc {
+font-size: 13px;
+color: #8aaa98;
+line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+border-top: 1px solid var(–border);
+padding: 48px 80px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.footer-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 32px;
+letter-spacing: 5px;
+}
+
+.footer-logo span { color: var(–red); }
+
+.footer-right {
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–dim);
+text-align: right;
+line-height: 2;
+text-transform: uppercase;
+}
+
+@media(max-width: 700px) {
+nav { padding: 16px 24px; }
+.nav-links { display: none; }
+.hero { padding: 0 28px; }
+section { padding: 64px 28px; }
+.worlds { grid-template-columns: 1fr; }
+.terroir-grid { grid-template-columns: 1fr; }
+.stats { grid-template-columns: 1fr; }
+.format-row { grid-template-columns: 40px 1fr; }
+.format-desc { display: none; }
+footer { flex-direction: column; gap: 20px; padding: 40px 28px; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">JDM <span>Fishing</span></div>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#terroir">Terroir</a></li>
+    <li><a href="#format">Format</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Offshore Japan — English Language</div>
+    <div class="hero-title">JDM<br><span class="outline">FISHING</span></div>
+    <p class="hero-desc">Japan's offshore fishing culture — documented in English, from the inside, for the first time.</p>
+    <div class="hero-scroll">Scroll to explore</div>
+  </div>
+</div>
+
+<!-- STORY -->
+
+<section id="story">
+  <div class="s-label">The Story</div>
+  <h2>I Fish Japan.<br>I Speak <span class="r">Both Worlds</span>.</h2>
+
+  <p class="story">I grew up between the Philippines, Australia, and Japan. By 40, I'd been living in Japan for 30 years — long enough that the fishing culture is just part of life. Komase, bishi, tana, ikejime. Not exotic concepts I discovered. Just how you fish here.</p>
+
+  <p class="story">I own a boat in Yokohama Bay Side Marina. I fish everything from ajing to bluefin tuna. And I speak English like I grew up in it — because I did.</p>
+
+  <p class="story">Nobody has combined these things before. Not because there's no audience for it — there's a massive one. But because the person who could do it doesn't usually start a YouTube channel.</p>
+
+  <div class="pq">
+    <div class="pq-text">This is not a foreign visitor discovering Japan. This is <em>Japan</em>, speaking to the world — about its fishing grounds, its fish, and why they matter.</div>
+  </div>
+
+  <div class="worlds">
+    <div class="world marina">
+      <div class="world-label">Monday Morning</div>
+      <div class="world-title">Yokohama Bay Side Marina</div>
+      <div class="world-body">Fish24. Suzuki 175hp. Stella on every rod. Out before dawn, running toward the grounds. This is where the fishing happens.</div>
+      <div class="world-accent">海</div>
+    </div>
+    <div class="world koenji">
+      <div class="world-label">Monday Evening</div>
+      <div class="world-title">Koenji, 1K Apartment</div>
+      <div class="world-body">The fish caught this morning. Girlfriend prepares it in the kitchen. Japanese sake. No table — we eat at the counter. This is what it's all for.</div>
+      <div class="world-accent">食</div>
+    </div>
+  </div>
+
+  <p class="story">That gap — between the marina and the apartment — is what JDM Fishing is really about. It's not a lifestyle brand. It's just honest.</p>
+</section>
+
+<!-- TERROIR -->
+
+<section id="terroir">
+  <div class="s-label">The Philosophy</div>
+  <h2>The <span class="g">Terroir</span><br>of Japanese Fish</h2>
+
+  <p class="terroir-intro">Just as wine carries the character of its land, Japanese fish carry the character of their water. The same species caught in different grounds tells a completely different story. This concept doesn't exist in English fishing media. It does now.</p>
+
+  <div class="terroir-grid">
+    <div class="terroir-card">
+      <div class="terroir-jp">走水の黄金アジ</div>
+      <div class="terroir-en">Golden Aji of Hashirimizu</div>
+      <div class="terroir-body">Current-fed horse mackerel from Tokyo Bay's narrowest point. Gold-flanked, fat, completely unlike supermarket fish. The locals know.</div>
+    </div>
+    <div class="terroir-card">
+      <div class="terroir-jp">白間津のシマアジ</div>
+      <div class="terroir-en">Striped Jack of Shirahama</div>
+      <div class="terroir-body">Japan's most prized inshore fish at its most famous ground. Spring komase on Kaisei-maru. Worth the drive from Tokyo every time.</div>
+    </div>
+    <div class="terroir-card">
+      <div class="terroir-jp">鳴門の真鯛</div>
+      <div class="terroir-en">Madai of Naruto</div>
+      <div class="terroir-body">Red seabream from Japan's most powerful tidal strait. Current-hardened muscle. Completely different animal from Tokyo Bay madai.</div>
+    </div>
+    <div class="terroir-card">
+      <div class="terroir-jp">玄界灘のヒラマサ</div>
+      <div class="terroir-en">Hiramasa of Genkai-nada</div>
+      <div class="terroir-body">Yellowtail amberjack in the open Sea of Japan. Topwater strikes in wild water. One of the hardest-fighting fish in the country.</div>
+    </div>
+    <div class="terroir-card">
+      <div class="terroir-jp">神子元のシマアジ</div>
+      <div class="terroir-en">Striped Jack of Mikomotojima</div>
+      <div class="terroir-body">Same fish, different island, different current, different character. Episode 001 — April 29, 2026. Hyosuke-maru, Shimoda.</div>
+    </div>
+    <div class="terroir-card">
+      <div class="terroir-jp">剣崎のイカ</div>
+      <div class="terroir-en">Squid of Kenzaki</div>
+      <div class="terroir-body">Classic Sagami Bay squid grounds. Night fishing culture that has no equivalent anywhere in the English-speaking world.</div>
+    </div>
+  </div>
+
+  <div class="terroir-finale">
+    <div class="terroir-jp">龍飛のクロマグロ</div>
+    <div class="terroir-en">Bluefin of Cape Tappi</div>
+    <div class="terroir-body">Pacific bluefin tuna at Japan's northern tip. Japan's most prized fish at its most remote ground. The final chapter. Everything the channel is building toward.</div>
+  </div>
+
+  <p class="story" style="margin-top:40px">Same species, different ground — different episode. Same ground, different season — different episode. Japan's coastline alone provides hundreds of stories. This channel doesn't run out of content. Ever.</p>
+</section>
+
+<!-- FORMAT -->
+
+<section id="format">
+  <div class="s-label">Every Episode</div>
+  <h2>15 Minutes.<br>Every <span class="r">Time</span>.</h2>
+
+  <p class="story">Each episode follows the same shape. Departure to meal. The fishing is the middle, but the meal is the point.</p>
+
+  <div class="format-list">
+    <div class="format-row">
+      <div class="format-num">01</div>
+      <div class="format-title">Cold Open</div>
+      <div class="format-desc">Best shot of the episode. Hook in 5 seconds, no context.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">02</div>
+      <div class="format-title">Car</div>
+      <div class="format-desc">Driving to the marina. Where we're going, what we're after.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">03</div>
+      <div class="format-title">Marina</div>
+      <div class="format-desc">Arrival, unload, walk to the boat. The world of Bay Side Marina.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">04</div>
+      <div class="format-title">Departure</div>
+      <div class="format-desc">Running out into Tokyo Bay. Let the sea speak.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">05</div>
+      <div class="format-title">Tackle</div>
+      <div class="format-desc">The JDM education moment. Bishi, komase, tana, Stella. 90 seconds.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">06</div>
+      <div class="format-title">Fishing</div>
+      <div class="format-desc">Five minutes of the real thing. Hits, misses, technique, honesty.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">07</div>
+      <div class="format-title">Ikejime</div>
+      <div class="format-desc">The Japanese way. Why we do it, what it means, how it works.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">08</div>
+      <div class="format-title">Return</div>
+      <div class="format-desc">Heading back. Honest wrap of the day.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">09</div>
+      <div class="format-title">The Meal</div>
+      <div class="format-desc">Koenji. 1K apartment. Girlfriend prepares the catch. Japanese sake. This is what it was all for.</div>
+    </div>
+    <div class="format-row">
+      <div class="format-num">10</div>
+      <div class="format-title">Outro</div>
+      <div class="format-desc">"Subscribe. Next one's further out."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+
+<section id="roadmap">
+  <div class="s-label">The Journey</div>
+  <h2>Episode 001<br>→ <span class="g">Tappi Bluefin</span></h2>
+
+  <p class="story">Every episode is a chapter. The channel has a destination. You're watching us get there.</p>
+
+  <div class="rm">
+    <div class="rm-item">
+      <div class="rm-phase">Home Waters</div>
+      <div class="rm-title">Tokyo Bay & Sagami Bay</div>
+      <div class="rm-desc">Where it starts. Own boat. Tai rubber, slow jigging, tachiuo tenya, torafugu. Establishing the voice.</div>
+    </div>
+    <div class="rm-item active">
+      <div class="rm-phase">Now — Episode 001</div>
+      <div class="rm-title">Shimoda, Izu — Hyosuke-maru</div>
+      <div class="rm-desc">Shimaji and Madai on komase. Mikomotojima. April 29, 2026. This is where it begins.</div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase">Kanto Expeditions</div>
+      <div class="rm-title">Shirahama, Oarai, Katsuura</div>
+      <div class="rm-desc">Expanding the range. Kaisei-maru for Shimaji. Hirame of Oarai. The sacred grounds of the Kanto coast.</div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase">Sea of Japan</div>
+      <div class="rm-title">Hiramasa & Buri Country</div>
+      <div class="rm-desc">Genkai-nada topwater. Toyama Buri. The other side of Japan — rougher, wilder, different fish entirely.</div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase">Southwest</div>
+      <div class="rm-title">GT & Subtropical Waters</div>
+      <div class="rm-desc">Tanegashima, Miyako, Okinawa. Giant trevally on popper. Japan's tropical frontier.</div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-phase">The Holy Grail</div>
+      <div class="rm-title">Zenisu Island</div>
+      <div class="rm-desc">70km south of Izu. Hirenaga kampachi, umeiro, hamadai. Japan's offshore peak. Major episode.</div>
+    </div>
+    <div class="rm-item finale">
+      <div class="rm-phase">The End</div>
+      <div class="rm-title">Cape Tappi — Pacific Bluefin Tuna</div>
+      <div class="rm-desc">Kuromaguro at Japan's northern tip. The most prized fish at the most remote ground. The episode this channel was built toward.</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">Y1</div>
+      <div class="stat-unit">10,000 Subscribers</div>
+      <div class="stat-desc">Format locked. Weekly episodes. First conversations with tackle brands.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Y2</div>
+      <div class="stat-unit">200,000 Subscribers</div>
+      <div class="stat-desc">First hires. Active partnerships. JDM terminology entering the English fishing world.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Y3</div>
+      <div class="stat-unit">2,000,000 Subscribers</div>
+      <div class="stat-desc">5-person team. Zenisu and Tappi filmed. JDM Fishing as a media company.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">JDM <span>Fishing</span></div>
+  <div class="footer-right">
+    Episode 001 — April 29, 2026<br>
+    Striped Jack of Mikomotojima<br>
+    Hyosuke-maru, Shimoda
+  </div>
+</footer>
+
+</body>
+</html>
